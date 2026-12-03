@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): `Aliba6`
+- Lớp: `L3B`
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): https://github.com/justcoffeee/K5-L3B-Track3-DAY19-Aliba6-SyntheticDatasetLab
+- Task nhóm chọn: Text-to-SQL tiếng Việt trên DB SQLite nhỏ (shop); verifier chạy SQL trên DB chính và 2 DB kiểm tra khác dữ liệu
 
 ## Thành viên
 
@@ -23,9 +23,19 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
-|   2 |           |      |     |
+|   1 | Phạm Hoàng Huy | 2A202603836 | Phần 1: environment + verifier + thử lừa verifier |
+|   2 | _(griin-03 điền)_ | _(điền)_ | Phần 2: sinh, chấm, lọc dataset + README |
 |   3 |           |      |     |
+
+### Chia việc theo file
+
+| Người | File phụ trách | Việc |
+|---|---|---|
+| 1 · Huy | `sqlenv/db.py`, `sqlenv/tasks.py`, `sqlenv/env.py` | DB sinh từ seed, 12 template câu hỏi, `reset(seed)` / `step(sql)` |
+| 1 · Huy | `sqlenv/verifier.py`, `redteam.py`, `results/redteam.md` | Verifier PASS/FAIL + lý do; 16 ca thử lừa, so với verifier ngây thơ |
+| 2 · griin-03 | `generate.py`, `data/raw.jsonl` | Chạy Qwen2.5-Coder-1.5B local, N task × k lượt |
+| 2 · griin-03 | `filter_dataset.py`, `data/*.jsonl`, `results/stats.*` | Chấm, bỏ trùng, cặp DPO, đếm lý do loại |
+| 2 · griin-03 | `README.md` | README một trang: số liệu, giới hạn |
 
 ## Cá nhân
 
