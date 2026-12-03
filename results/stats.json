@@ -1,0 +1,86 @@
+{
+  "raw_file": "data/raw.jsonl",
+  "salt": "aliba6-day19",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n_tasks": 60,
+  "k_per_task": 4,
+  "n_generated": 240,
+  "n_pass": 107,
+  "n_fail": 133,
+  "pass_rate": 0.4458,
+  "n_kept_after_dedup": 82,
+  "n_duplicate_pass_dropped": 25,
+  "n_dpo_pairs": 53,
+  "fail_reasons": {
+    "exec_error": 94,
+    "wrong_rows": 38,
+    "passes_main_fails_check": 1
+  },
+  "tasks": {
+    "all_pass": 12,
+    "mixed": 39,
+    "all_fail": 9
+  },
+  "per_template": {
+    "avg_price_cat": {
+      "pass": 11,
+      "total": 20,
+      "rate": 0.55
+    },
+    "best_category_qty": {
+      "pass": 5,
+      "total": 20,
+      "rate": 0.25
+    },
+    "cheap_products": {
+      "pass": 5,
+      "total": 20,
+      "rate": 0.25
+    },
+    "count_city": {
+      "pass": 24,
+      "total": 24,
+      "rate": 1.0
+    },
+    "month_orders": {
+      "pass": 9,
+      "total": 20,
+      "rate": 0.45
+    },
+    "most_cancelled_city": {
+      "pass": 6,
+      "total": 16,
+      "rate": 0.375
+    },
+    "multi_category_customers": {
+      "pass": 4,
+      "total": 20,
+      "rate": 0.2
+    },
+    "no_orders": {
+      "pass": 20,
+      "total": 20,
+      "rate": 1.0
+    },
+    "orders_per_city": {
+      "pass": 7,
+      "total": 20,
+      "rate": 0.35
+    },
+    "revenue_status_year": {
+      "pass": 9,
+      "total": 20,
+      "rate": 0.45
+    },
+    "signup_year_buyers": {
+      "pass": 3,
+      "total": 20,
+      "rate": 0.15
+    },
+    "top_customers": {
+      "pass": 4,
+      "total": 20,
+      "rate": 0.2
+    }
+  }
+}
