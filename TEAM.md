@@ -24,7 +24,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
 |   1 | Phạm Hoàng Huy | 2A202603836 | Phần 1: environment + verifier + thử lừa verifier |
-|   2 | _(griin-03 điền)_ | _(điền)_ | Phần 2: sinh, chấm, lọc dataset + README |
+|   2 | Lê Thanh Tùng | 2A202603819 | Phần 2: sinh, chấm, lọc dataset + README |
 |   3 |           |      |     |
 
 ### Chia việc theo file
@@ -41,16 +41,24 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
 
-## HoVaTen-MSSV
+## LeThanhTung-2A202603819
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Phần 2 (sinh, chấm, lọc dataset và tổng hợp số liệu / README): `generate.py`, `filter_dataset.py`, `data/raw.jsonl`, `data/verified.jsonl`, `data/kept.jsonl`, `data/dpo_pairs.jsonl`, `data/rejected_examples.jsonl`, `results/stats.md`, `results/stats.json`, `README.md`.
 
 ### Đóng góp cụ thể
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+- Phối hợp kiểm chứng quy trình sinh (`generate.py` với `Qwen/Qwen2.5-Coder-1.5B-Instruct`, 60 task × 4 lượt = **240 lượt**) và chạy lọc/thống kê tất định qua `filter_dataset.py --raw data/raw.jsonl`.
+- Kết quả thực đo: giữ **107 PASS** (44,6%), loại **133 FAIL** (`exec_error`: 94, `wrong_rows`: 38, `passes_main_fails_check`: 1); lọc trùng trong cùng task còn **82 mẫu SFT** (`data/kept.jsonl`) và trích được **53 cặp DPO** (`data/dpo_pairs.jsonl`) từ 39 task có cả PASS và FAIL.
+- Đối chiếu lại `redteam.py` (16/16 ca đúng kỳ vọng, 197/197 seed hợp lệ PASS) và rà soát giới hạn trung thực trong `README.md` (20/82 mẫu giữ thiếu `ROUND`, phân bố pass rate lệch theo template, lách được khi salt công khai).
+- Có dùng AI coding assistant hỗ trợ rà soát code và kiểm chứng lại số liệu trên môi trường Python 3.11 cục bộ.
 
 ### Bằng chứng
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+- File: `filter_dataset.py`, `data/kept.jsonl`, `data/dpo_pairs.jsonl`, `data/rejected_examples.jsonl`, `results/stats.md`, `results/stats.json`, `README.md` (commit gốc `96ad9cd` và commit cập nhật `TEAM.md`).
+- Lệnh kiểm tra lại toàn bộ số liệu không cần GPU:
+  ```bash
+  python3.11 redteam.py
+  python3.11 filter_dataset.py --raw data/raw.jsonl
+  ```
